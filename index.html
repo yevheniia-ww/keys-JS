@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редагування тексту</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .text-block,
+        .text-editor {
+            width: 100%;
+            min-height: 180px;
+            padding: 20px;
+
+            box-sizing: border-box;
+            border: 2px solid #333;
+            border-radius: 8px;
+
+            background-color: white;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .text-editor {
+            display: none;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+        }
+
+        .hint {
+            margin-top: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Редагування тексту</h1>
+
+        <div class="text-block" id="textBlock">
+            текст, який можна редагувати. Натисни Ctrl + E, щоб перейти в режим редагування
+        </div>
+
+        <textarea class="text-editor" id="textEditor"></textarea>
+
+        <p class="hint">
+            Ctrl + E - редагувати текст. Ctrl + S - зберегти зміни
+        </p>
+    </div>
+
+    <script>
+        var textBlock = document.getElementById("textBlock");
+        var textEditor = document.getElementById("textEditor");
+
+        document.addEventListener("keydown", function (event) {
+            if (event.ctrlKey && event.code === "KeyE") {
+                event.preventDefault();
+
+                textEditor.value = textBlock.textContent.trim();
+
+                textBlock.style.display = "none";
+                textEditor.style.display = "block";
+
+                textEditor.focus();
+            }
+
+            if (event.ctrlKey && event.code === "KeyS") {
+                event.preventDefault();
+
+                textBlock.textContent = textEditor.value;
+
+                textEditor.style.display = "none";
+                textBlock.style.display = "block";
+            }
+        });
+    </script>
+</body>
+</html>
